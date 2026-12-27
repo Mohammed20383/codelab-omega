@@ -1,0 +1,2163 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03050c">
+<title>CodeLab OMEGA | Interactive Coding Academy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#03050c;
+  --panel:#0d1428;
+  --panel2:#111d36;
+  --cyan:#00f5d4;
+  --gold:#ffbe0b;
+  --purple:#9875ff;
+  --red:#ff5470;
+  --green:#43e69b;
+  --text:#e8f0ff;
+  --muted:#8492ad;
+  --border:rgba(0,245,212,.15);
+  --font:'Fira Code',monospace;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+}
+
+body::selection {
+  background:var(--cyan);
+  color:#000;
+}
+
+#particles {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+}
+
+button,select,input,textarea { font:inherit; }
+
+button {
+  cursor:pointer;
+  border:none;
+  transition:.2s;
+}
+
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(3,5,12,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav {
+  max-width:1400px;
+  margin:auto;
+  padding:12px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.logo {
+  font-family:var(--font);
+  font-size:20px;
+  font-weight:800;
+  color:var(--cyan);
+  letter-spacing:-1px;
+}
+
+.logo span { color:var(--gold); }
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+select,input,textarea {
+  background:#080f20;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px;
+  min-width:0;
+}
+
+select option { background:#0d1428; }
+
+.xp-box {
+  min-width:190px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.xp-info {
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--font);
+  font-size:11px;
+}
+
+.xp-track {
+  height:7px;
+  background:#1c2840;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.xp-fill {
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  box-shadow:0 0 12px var(--cyan);
+  transition:width .5s;
+}
+
+.rank { color:var(--gold); }
+
+.btn {
+  padding:10px 16px;
+  border-radius:8px;
+  background:var(--cyan);
+  color:#00110f;
+  font-weight:800;
+}
+
+.btn:hover { filter:brightness(1.15); transform:translateY(-2px); }
+
+.btn.secondary {
+  background:#182541;
+  color:var(--text);
+  border:1px solid var(--border);
+}
+
+.btn.gold { background:var(--gold); }
+
+.btn.danger { background:#542035;color:white; }
+
+.btn.small { padding:7px 11px;font-size:12px; }
+
+.container {
+  width:min(1150px,94%);
+  margin:auto;
+}
+
+.hero {
+  padding:75px 15px 65px;
+  text-align:center;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-family:var(--font);
+  font-size:12px;
+  letter-spacing:4px;
+}
+
+.hero h1 {
+  font-family:var(--font);
+  font-size:clamp(36px,7vw,76px);
+  margin:20px 0;
+  line-height:1.2;
+  letter-spacing:-4px;
+}
+
+.hero h1 span {
+  color:var(--cyan);
+  text-shadow:0 0 30px rgba(0,245,212,.3);
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:650px;
+  margin:0 auto 28px;
+  line-height:1.9;
+}
+
+.hero-actions {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:60px;
+}
+
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  font:700 25px var(--font);
+  color:var(--cyan);
+}
+
+.stat span { color:var(--muted);font-size:12px; }
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:55px 0 20px;
+}
+
+.section-heading .number {
+  font:14px var(--font);
+  color:var(--cyan);
+  border:1px solid var(--cyan);
+  padding:8px 12px;
+  border-radius:7px;
+}
+
+.section-heading h2 { margin:0;font-size:21px; }
+
+.lab {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:24px;
+  margin-bottom:22px;
+  position:relative;
+  overflow:hidden;
+}
+
+.lab::before {
+  content:"";
+  position:absolute;
+  width:130px;
+  height:2px;
+  background:var(--cyan);
+  top:0;
+  left:20px;
+  opacity:.6;
+}
+
+.lab-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+.lab-title h3 { margin:0;font-size:18px; }
+
+.lab-title small { color:var(--muted); }
+
+.muted { color:var(--muted);font-size:13px;line-height:1.8; }
+
+.sample-card {
+  max-width:400px;
+  margin:20px auto;
+  padding:25px;
+  background:#162541;
+  border:1px solid #263d5d;
+  border-radius:12px;
+  text-align:center;
+  position:relative;
+}
+
+.sample-card h3 { color:var(--cyan); }
+
+.sample-card button {
+  background:var(--cyan);
+  padding:9px 18px;
+  border-radius:7px;
+  font-weight:bold;
+}
+
+.sample-card.xray {
+  outline:2px dashed var(--gold);
+  background:rgba(255,190,11,.08);
+}
+
+.xray-tag {
+  display:none;
+  font:11px var(--font);
+  color:var(--gold);
+  margin:8px;
+}
+
+.xray .xray-tag { display:block; }
+
+.controls {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin:15px 0;
+}
+
+.control-group {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  flex:1;
+  min-width:140px;
+}
+
+.control-group label { font-size:12px;color:var(--muted); }
+
+.flex-preview {
+  display:flex;
+  min-height:190px;
+  border:2px dashed #344565;
+  background:#080f20;
+  padding:12px;
+  gap:10px;
+  border-radius:10px;
+  margin:15px 0;
+}
+
+.flex-item {
+  min-width:45px;
+  min-height:45px;
+  display:grid;
+  place-items:center;
+  border-radius:7px;
+  background:#123f52;
+  color:var(--cyan);
+  border:1px solid var(--cyan);
+  font-family:var(--font);
+  font-weight:bold;
+}
+
+.code-output {
+  background:#060b16;
+  color:var(--green);
+  padding:15px;
+  border-radius:9px;
+  font:12px/1.8 var(--font);
+  overflow:auto;
+  white-space:pre-wrap;
+  border:1px solid #1c2d44;
+  direction:ltr;
+  text-align:left;
+}
+
+.array-display {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  min-height:95px;
+  padding:15px;
+  background:#080f20;
+  border-radius:10px;
+  border:1px dashed var(--border);
+  direction:ltr;
+  justify-content:flex-start;
+}
+
+.array-cell { text-align:center; }
+
+.array-value {
+  background:#123f52;
+  color:var(--cyan);
+  padding:12px 17px;
+  border-radius:7px;
+  min-width:55px;
+  font:16px var(--font);
+}
+
+.array-index {
+  color:var(--gold);
+  font:10px var(--font);
+  margin-top:7px;
+}
+
+.robot-layout {
+  display:grid;
+  grid-template-columns:1fr 230px;
+  gap:20px;
+}
+
+.robot-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:5px;
+  max-width:410px;
+  width:100%;
+  aspect-ratio:1;
+  margin:auto;
+  direction:ltr;
+}
+
+.robot-cell {
+  background:#172440;
+  border:1px solid #30415f;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  font-size:clamp(16px,4vw,27px);
+  user-select:none;
+}
+
+.robot-cell.wall { background:#30384c; }
+
+.robot-cell.robot {
+  background:#064c53;
+  border-color:var(--cyan);
+}
+
+.robot-cell.goal {
+  background:#51411b;
+  border-color:var(--gold);
+}
+
+.robot-side {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.command-list {
+  min-height:50px;
+  max-height:130px;
+  overflow:auto;
+  background:#080f20;
+  padding:10px;
+  border-radius:8px;
+  font:11px var(--font);
+  color:var(--cyan);
+  direction:ltr;
+}
+
+.bug-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:15px 0;
+}
+
+.bug-tab {
+  padding:9px 13px;
+  background:#182541;
+  color:var(--text);
+  border-radius:7px;
+  font-size:12px;
+  border:1px solid transparent;
+}
+
+.bug-tab.active {
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+.bug-line {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:10px;
+  background:#080f20;
+  color:#d6e5ff;
+  font:12px/1.7 var(--font);
+  border-bottom:1px solid #182541;
+  direction:ltr;
+}
+
+.bug-line:hover { background:#152641; }
+
+.bug-line.fixed {
+  color:var(--green);
+  text-decoration:none;
+}
+
+.bug-line.wrong {
+  color:var(--red);
+}
+
+.feedback-message {
+  min-height:25px;
+  color:var(--gold);
+  font-size:13px;
+  margin-top:10px;
+}
+
+.color-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.color-preview {
+  min-height:140px;
+  border-radius:12px;
+  border:1px solid #40506c;
+  background:rgb(0,245,212);
+}
+
+.range-row {
+  display:grid;
+  grid-template-columns:35px 1fr 45px;
+  gap:10px;
+  align-items:center;
+  margin:17px 0;
+  font:12px var(--font);
+}
+
+input[type=range] { width:100%;accent-color:var(--cyan); }
+
+.converter {
+  margin-top:20px;
+  padding:15px;
+  background:#080f20;
+  border-radius:10px;
+}
+
+.editor {
+  width:100%;
+  min-height:220px;
+  resize:vertical;
+  background:#050a14;
+  color:#b7fce8;
+  border:1px solid #263a58;
+  font:12px/1.7 var(--font);
+  direction:ltr;
+  text-align:left;
+  padding:15px;
+  border-radius:9px;
+}
+
+.preview-frame {
+  width:100%;
+  height:300px;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:9px;
+}
+
+.certificate-form {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.certificate-form input { flex:1; }
+
+.certificate-preview {
+  width:100%;
+  max-width:800px;
+  display:block;
+  margin:20px auto;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+
+.feedback-section {
+  text-align:center;
+  padding:35px 20px;
+}
+
+.feedback-form {
+  max-width:550px;
+  margin:20px auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  text-align:left;
+}
+
+.feedback-form label { color:var(--muted);font-size:13px; }
+
+.feedback-form input,.feedback-form textarea { width:100%;margin-top:5px; }
+
+.feedback-form textarea { min-height:90px; }
+
+.feedback-buttons {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:20px 0;
+}
+
+.rating-btn {
+  background:#14223c;
+  color:white;
+  border:1px solid var(--border);
+  padding:12px 22px;
+  border-radius:9px;
+}
+
+.rating-btn.selected {
+  border-color:var(--cyan);
+  background:#123c42;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+#toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,100px);
+  background:#123c42;
+  color:var(--cyan);
+  border:1px solid var(--cyan);
+  border-radius:9px;
+  padding:12px 20px;
+  z-index:500;
+  transition:.3s;
+  text-align:center;
+  max-width:90%;
+}
+
+#toast.show { transform:translate(-50%,0); }
+
+#confetti {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:400;
+}
+
+[hidden] { display:none !important; }
+
+[dir=rtl] .bug-line { text-align:left; }
+[dir=rtl] .code-output { text-align:left; }
+[dir=rtl] .editor { text-align:left; }
+
+@media(max-width:700px) {
+  .nav { justify-content:center; }
+  .nav-right { justify-content:center; }
+  .hero { padding-top:50px; }
+  .stats { gap:7px; }
+  .stat { padding:12px 5px; }
+  .stat strong { font-size:18px; }
+  .robot-layout,.color-layout { grid-template-columns:1fr; }
+  .lab { padding:16px; }
+  .hero h1 { letter-spacing:-2px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<canvas id="confetti"></canvas>
+
+<header class="topbar">
+  <nav class="nav">
+    <div class="logo">CODELAB <span>OMEGA</span></div>
+
+    <div class="nav-right">
+      <select id="language" aria-label="Choose Language">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="zh">中文</option>
+        <option value="hi">हिन्दी</option>
+        <option value="es">Español</option>
+      </select>
+
+      <div class="xp-box">
+        <div class="xp-info">
+          <span id="rank" class="rank">Explorer</span>
+          <span><b id="xp">0</b> / 10,000 XP</span>
+        </div>
+        <div class="xp-track">
+          <div class="xp-fill" id="xpFill"></div>
+        </div>
+      </div>
+
+      <button class="btn secondary small" id="resetXP" data-i18n="reset">Reset XP</button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div class="eyebrow">NEXT GENERATION CODING EXPERIENCE</div>
+  <h1>CODELAB <span>OMEGA</span></h1>
+  <p data-i18n="heroDesc">Explore programming through interactive laboratories, solve challenges, build algorithms and earn experience points.</p>
+
+  <div class="hero-actions">
+    <button class="btn" onclick="document.getElementById('labs').scrollIntoView()">Explore Labs →</button>
+    <button class="btn secondary" onclick="document.getElementById('certificate').scrollIntoView()" data-i18n="certificate">Get Certificate</button>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <strong id="completed">0</strong>
+    <span data-i18n="completed">Completed Labs</span>
+  </div>
+  <div class="stat">
+    <strong>7</strong>
+    <span data-i18n="laboratories">Interactive Laboratories</span>
+  </div>
+  <div class="stat">
+    <strong id="level">01</strong>
+    <span data-i18n="currentRank">Current Rank</span>
+  </div>
+</section>
+
+<div id="labs">
+
+<div class="section-heading">
+  <span class="number">01</span>
+  <h2 data-i18n="anatomy">Web Anatomy X-Ray</h2>
+</div>
+
+<section class="lab">
+  <div class="lab-title">
+    <h3>HTML Structure Scanner</h3>
+    <small>HTML / DOM</small>
+  </div>
+  <p class="muted" data-i18n="anatomyDesc">Reveal the HTML structure hidden behind a visual interface.</p>
+
+  <div class="sample-card" id="sampleCard">
+    <div class="xray-tag">&lt;div class="card"&gt;</div>
+    <h3>Welcome to CodeLab</h3>
+    <div class="xray-tag">&lt;h3&gt;</div>
+    <p>Learn how the web works.</p>
+    <div class="xray-tag">&lt;p&gt;</div>
+    <button onclick="toast(t('sampleClicked'))">Explore</button>
+    <div class="xray-tag">&lt;button&gt;</div>
+  </div>
+
+  <div style="text-align:center">
+    <button class="btn" id="xrayBtn" data-i18n="toggleXray">Activate X-Ray</button>
+  </div>
+  <div class="feedback-message" id="xrayFeedback"></div>
+</section>
+
+<div class="section-heading">
+  <span class="number">02</span>
+  <h2 data-i18n="flexbox">CSS Flexbox Layout Lab</h2>
+</div>
+
+<section class="lab">
+  <div class="lab-title">
+    <h3>Live CSS Playground</h3>
+    <small>CSS FLEXBOX</small>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>justify-content</label>
+      <select id="justify">
+        <option>center</option>
+        <option>flex-start</option>
+        <option>flex-end</option>
+        <option>space-between</option>
+        <option>space-around</option>
+        <option>space-evenly</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>align-items</label>
+      <select id="align">
+        <option>center</option>
+        <option>flex-start</option>
+        <option>flex-end</option>
+        <option>stretch</option>
+        <option>baseline</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>flex-direction</label>
+      <select id="direction">
+        <option>row</option>
+        <option>column</option>
+        <option>row-reverse</option>
+        <option>column-reverse</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="flex-preview" id="flexPreview">
+    <div class="flex-item">01</div>
+    <div class="flex-item">02</div>
+    <div class="flex-item">03</div>
+  </div>
+
+  <pre class="code-output" id="flexCode"></pre>
+</section>
+
+<div class="section-heading">
+  <span class="number">03</span>
+  <h2 data-i18n="arrays">Arrays & Zero-Based Index</h2>
+</div>
+
+<section class="lab">
+  <div class="lab-title">
+    <h3>Array Memory Simulator</h3>
+    <small>JAVASCRIPT ARRAYS</small>
+  </div>
+
+  <div class="array-display" id="arrayDisplay"></div>
+
+  <div class="controls">
+    <input id="arrayInput" placeholder="Enter a value" style="flex:1">
+    <button class="btn small" id="pushBtn">push()</button>
+    <button class="btn secondary small" id="popBtn">pop()</button>
+    <button class="btn secondary small" id="reverseBtn">reverse()</button>
+    <button class="btn secondary small" id="sortBtn">sort()</button>
+  </div>
+
+  <div class="feedback-message" id="arrayFeedback"></div>
+  <pre class="code-output" id="arrayCode"></pre>
+</section>
+
+<div class="section-heading">
+  <span class="number">04</span>
+  <h2 data-i18n="robot">Algorithm Robot Game</h2>
+</div>
+
+<section class="lab">
+  <div class="lab-title">
+    <h3>OMEGA Navigation System</h3>
+    <small>ALGORITHMS / LOGIC</small>
+  </div>
+
+  <p class="muted" data-i18n="robotDesc">Program your robot to reach the diamond. Avoid obstacles and plan your commands carefully.</p>
+
+  <div class="controls">
+    <div class="control-group">
+      <label data-i18n="selectLevel">Select Level</label>
+      <select id="robotLevel">
+        <option value="0">Level 1 – Beginner</option>
+        <option value="1">Level 2 – Intermediate</option>
+        <option value="2">Level 2 – Advanced</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="robot-layout">
+    <div class="robot-grid" id="robotGrid"></div>
+
+    <div class="robot-side">
+      <strong data-i18n="commands">Command Queue</strong>
+      <div class="command-list" id="commandList">No commands</div>
+
+      <div class="controls">
+        <button class="btn small" onclick="addCommand('UP')">↑ UP</button>
+        <button class="btn small" onclick="addCommand('DOWN')">↓ DOWN</button>
+        <button class="btn small" onclick="addCommand('LEFT')">← LEFT</button>
+        <button class="btn small" onclick="addCommand('RIGHT')">→ RIGHT</button>
+      </div>
+
+      <button class="btn gold" id="runRobot" data-i18n="run">Run Algorithm</button>
+      <button class="btn secondary" id="clearRobot" data-i18n="clear">Clear / Reset</button>
+      <div class="feedback-message" id="robotFeedback"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-heading">
+  <span class="number">05</span>
+  <h2 data-i18n="bugs">Precision Bug Hunter</h2>
+</div>
+
+<section class="lab">
+  <div class="lab-title">
+    <h3>Find & Fix the Error</h3>
+    <small>DEBUGGING CHALLENGE</small>
+  </div>
+
+  <p class="muted" data-i18n="bugDesc">Identify the incorrect line of code and click it to repair the bug.</p>
+
+  <div class="bug-tabs" id="bugTabs"></div>
+  <div id="bugCode"></div>
+  <div class="feedback-message" id="bugFeedback"></div>
+</section>
+
+<div class="section-heading">
+  <span class="number">06</span>
+  <h2 data-i18n="color">RGB / HEX & Binary Cipher Lab</h2>
+</div>
+
+<section class="lab">
+  <div class="lab-title">
+    <h3>Color & Encoding Studio</h3>
+    <small>DATA REPRESENTATION</small>
+  </div>
+
+  <div class="color-layout">
+    <div>
+      <div class="color-preview" id="colorPreview"></div>
+      <div class="range-row">
+        R <input type="range" id="red" min="0" max="255" value="0">
+        <span id="redVal">0</span>
+      </div>
+      <div class="range-row">
+        G <input type="range" id="green" min="0" max="255" value="245">
+        <span id="greenVal">245</span>
+      </div>
+      <div class="range-row">
+        B <input type="range" id="blue" min="0" max="255" value="212">
+        <span id="blueVal">212</span>
+      </div>
+
+      <pre class="code-output" id="colorValues"></pre>
+    </div>
+
+    <div>
+      <div class="converter">
+        <strong>Caesar Cipher (+3)</strong>
+        <p class="muted" data-i18n="cipherDesc">Shift letters three positions forward.</p>
+        <input id="cipherInput" placeholder="Enter text" style="width:100%">
+        <pre class="code-output" id="cipherOutput"></pre>
+      </div>
+
+      <div class="converter">
+        <strong>8-bit Binary Converter</strong>
+        <p class="muted" data-i18n="binaryDesc">Convert text into binary representation.</p>
+        <input id="binaryInput" placeholder="Enter text" style="width:100%">
+        <pre class="code-output" id="binaryOutput"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-heading">
+  <span class="number">07</span>
+  <h2 data-i18n="editorTitle">Live Code Tester & File Exporter</h2>
+</div>
+
+<section class="lab">
+  <div class="lab-title">
+    <h3>OMEGA Code Studio</h3>
+    <small>LIVE DEVELOPMENT</small>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label data-i18n="languageLabel">Programming Language</label>
+      <select id="editorLanguage">
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="javascript">JavaScript</option>
+        <option value="python">Python</option>
+        <option value="json">JSON</option>
+      </select>
+    </div>
+
+    <button class="btn small" id="runCode" data-i18n="runCode">Run Code</button>
+    <button class="btn secondary small" id="copyCode" data-i18n="copy">Copy Code</button>
+    <button class="btn gold small" id="downloadCode" data-i18n="download">Download File</button>
+  </div>
+
+  <textarea class="editor" id="codeEditor" spellcheck="false"><h1>Hello, OMEGA!</h1>
+<p>Your coding journey starts here.</p>
+<button onclick="alert('Welcome!')">Click Me</button>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+h1 { color: #087f8c; }
+</style></textarea>
+
+  <h4 data-i18n="preview">Live Preview</h4>
+  <iframe class="preview-frame" id="previewFrame" title="Code preview" sandbox="allow-scripts"></iframe>
+  <div class="feedback-message" id="editorFeedback"></div>
+</section>
+
+<div class="section-heading" id="certificate">
+  <span class="number">08</span>
+  <h2 data-i18n="certificate">OMEGA Achievement Certificate</h2>
+</div>
+
+<section class="lab">
+  <div class="lab-title">
+    <h3>Certificate Generator</h3>
+    <small>ACHIEVEMENT SYSTEM</small>
+  </div>
+
+  <p class="muted" data-i18n="certificateDesc">Enter your name to generate your personalized achievement certificate.</p>
+
+  <div class="certificate-form">
+    <input id="studentName" placeholder="Your full name" maxlength="50">
+    <button class="btn gold" id="generateCertificate" data-i18n="generate">Generate Certificate</button>
+    <button class="btn secondary" id="downloadCertificate" data-i18n="downloadPNG">Download PNG</button>
+  </div>
+
+  <canvas id="certificateCanvas" class="certificate-preview" width="1600" height="1100"></canvas>
+  <div class="feedback-message" id="certificateFeedback"></div>
+</section>
+
+<section class="feedback-section">
+  <div class="section-heading" style="justify-content:center">
+    <h2 data-i18n="feedbackTitle">Did you like the experience?</h2>
+  </div>
+
+  <div class="feedback-buttons">
+    <button class="rating-btn" data-rating="Yes">👍 <span data-i18n="yes">Yes</span></button>
+    <button class="rating-btn" data-rating="No">👎 <span data-i18n="no">No</span></button>
+  </div>
+
+  <form class="feedback-form" id="feedbackForm" action="https://formspree.io/f/mdezyjlq" method="POST">
+    <input type="hidden" name="rating" id="ratingInput" value="">
+
+    <label>
+      <span data-i18n="email">Your email (optional)</span>
+      <input type="email" name="email" placeholder="example@email.com">
+    </label>
+
+    <label>
+      <span data-i18n="message">Your message</span>
+      <textarea name="message" required></textarea>
+    </label>
+
+    <button class="btn" type="submit" data-i18n="send">Send Feedback</button>
+    <div class="feedback-message" id="formFeedback" aria-live="polite"></div>
+  </form>
+</section>
+
+</div>
+</main>
+
+<footer>
+  CODELAB OMEGA © 2026 · <span data-i18n="footer">Built for curious minds and future developers.</span>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* =========================================
+   TRANSLATION SYSTEM
+========================================= */
+
+const translations = {
+en:{
+reset:"Reset XP",heroDesc:"Explore programming through interactive laboratories, solve challenges, build algorithms and earn experience points.",
+certificate:"Get Certificate",completed:"Completed Labs",laboratories:"Interactive Laboratories",currentRank:"Current Rank",
+anatomy:"Web Anatomy X-Ray",anatomyDesc:"Reveal the HTML structure hidden behind a visual interface.",
+toggleXray:"Activate X-Ray",sampleClicked:"Sample button clicked!",
+flexbox:"CSS Flexbox Layout Lab",arrays:"Arrays & Zero-Based Index",
+robot:"Algorithm Robot Game",robotDesc:"Program your robot to reach the diamond. Avoid obstacles and plan your commands carefully.",
+selectLevel:"Select Level",commands:"Command Queue",run:"Run Algorithm",clear:"Clear / Reset",
+bugs:"Precision Bug Hunter",bugDesc:"Identify the incorrect line of code and click it to repair the bug.",
+color:"RGB / HEX & Binary Cipher Lab",cipherDesc:"Shift letters three positions forward.",binaryDesc:"Convert text into binary representation.",
+editorTitle:"Live Code Tester & File Exporter",languageLabel:"Programming Language",runCode:"Run Code",copy:"Copy Code",download:"Download File",preview:"Live Preview",
+certificateDesc:"Enter your name to generate your personalized achievement certificate.",generate:"Generate Certificate",downloadPNG:"Download PNG",
+feedbackTitle:"Did you like the experience?",yes:"Yes",no:"No",email:"Your email (optional)",message:"Your message",send:"Send Feedback",
+footer:"Built for curious minds and future developers.",success:"Correct! You earned XP.",error:"Something went wrong.",chooseRating:"Please select a rating first.",
+formSuccess:"Thank you! Your feedback was submitted.",formError:"Submission failed. Please try again.",nameRequired:"Please enter your name.",
+certificateTitle:"CERTIFICATE OF ACHIEVEMENT",certificateSub:"This certificate is proudly presented to",certificateBody:"For successfully exploring the CodeLab OMEGA programming laboratories.",certificateXP:"EXPERIENCE POINTS",certificateFooter:"CODELAB OMEGA · FUTURE DEVELOPER",
+robotWin:"Excellent! You reached the diamond!",robotCrash:"Obstacle detected! Reset and try again.",robotOutside:"Robot cannot leave the grid.",emptyCommands:"Add some commands first.",
+arrayEmpty:"The array is empty.",arrayChanged:"Array updated.",xrayActive:"X-Ray mode activated.",xrayOff:"X-Ray mode disabled.",
+cipherEmpty:"Enter some text.",downloadReady:"File downloaded.",copied:"Code copied!",previewPython:"Python cannot run directly in a browser. Download the file to run it with Python.",
+invalidJSON:"Invalid JSON: check your syntax.",fixed:"Bug fixed! Great work.",alreadyFixed:"This bug has already been fixed.",
+rank0:"Explorer",rank1:"Pro Coder",rank2:"Code Architect",rank3:"OMEGA Legend",resetConfirm:"Reset all your XP and progress?",
+levelNames:["Level 1 – Beginner","Level 2 – Intermediate","Level 3 – Advanced"]
+},
+ar:{
+reset:"إعادة ضبط XP",heroDesc:"استكشف البرمجة من خلال المختبرات التفاعلية، وحل التحديات، وابنِ الخوارزميات واكسب نقاط الخبرة.",
+certificate:"الشهادة",completed:"المختبرات المكتملة",laboratories:"مختبرات تفاعلية",currentRank:"رتبتك الحالية",
+anatomy:"أشعة تشريح الويب",anatomyDesc:"اكتشف بنية HTML المخفية خلف واجهة مرئية.",
+toggleXray:"تفعيل الأشعة",sampleClicked:"تم الضغط على الزر التجريبي!",
+flexbox:"مختبر CSS Flexbox",arrays:"المصفوفات والفهرسة من الصفر",
+robot:"لعبة الروبوت والخوارزميات",robotDesc:"وجّه الروبوت إلى الماسة وتجنب العقبات.",
+selectLevel:"اختر المستوى",commands:"قائمة الأوامر",run:"تشغيل الخوارزمية",clear:"مسح / إعادة ضبط",
+bugs:"صياد الأخطاء البرمجية",bugDesc:"حدد السطر البرمجي الخاطئ واضغط عليه لإصلاحه.",
+color:"مختبر الألوان والتشفير",cipherDesc:"حرّك الأحرف ثلاث خانات إلى الأمام.",binaryDesc:"حوّل النص إلى النظام الثنائي.",
+editorTitle:"محرر الأكواد واختبارها",languageLabel:"لغة البرمجة",runCode:"تشغيل الكود",copy:"نسخ الكود",download:"تحميل الملف",preview:"المعاينة المباشرة",
+certificateDesc:"أدخل اسمك لإنشاء شهادة إنجاز خاصة بك.",generate:"إنشاء الشهادة",downloadPNG:"تحميل PNG",
+feedbackTitle:"هل أعجبتك التجربة؟",yes:"نعم",no:"لا",email:"بريدك الإلكتروني (اختياري)",message:"رسالتك",send:"إرسال",
+footer:"صُمم للعقول الفضولية والمبرمجين المستقبليين.",success:"صحيح! حصلت على نقاط خبرة.",error:"حدث خطأ.",
+chooseRating:"يرجى اختيار التقييم أولاً.",formSuccess:"شكراً لك! تم إرسال رأيك.",formError:"تعذر الإرسال. حاول مجدداً.",nameRequired:"يرجى إدخال اسمك.",
+certificateTitle:"شهادة إنجاز",certificateSub:"تُمنح هذه الشهادة بكل فخر إلى",certificateBody:"لإكمال استكشاف مختبرات البرمجة في CodeLab OMEGA.",certificateXP:"نقاط الخبرة",certificateFooter:"CODELAB OMEGA · مطور المستقبل",
+robotWin:"ممتاز! وصلت إلى الماسة!",robotCrash:"تم اكتشاف عقبة! أعد المحاولة.",robotOutside:"لا يستطيع الروبوت الخروج من الشبكة.",emptyCommands:"أضف بعض الأوامر أولاً.",
+arrayEmpty:"المصفوفة فارغة.",arrayChanged:"تم تحديث المصفوفة.",xrayActive:"تم تفعيل الأشعة.",xrayOff:"تم إيقاف الأشعة.",
+cipherEmpty:"أدخل نصاً أولاً.",downloadReady:"تم تحميل الملف.",copied:"تم نسخ الكود!",previewPython:"لا يمكن تشغيل Python مباشرة في المتصفح. حمّل الملف لتشغيله باستخدام Python.",
+invalidJSON:"JSON غير صالح.",fixed:"تم إصلاح الخطأ! أحسنت.",alreadyFixed:"تم إصلاح هذا الخطأ مسبقاً.",
+rank0:"مستكشف",rank1:"مبرمج محترف",rank2:"مهندس أكواد",rank3:"أسطورة أوميغا",resetConfirm:"هل تريد إعادة ضبط كل نقاطك وتقدمك؟",
+levelNames:["المستوى 1 – مبتدئ","المستوى 2 – متوسط","المستوى 3 – متقدم"]
+},
+zh:{
+reset:"重置 XP",heroDesc:"通过互动实验室探索编程，解决挑战，构建算法并获得经验值。",
+certificate:"获得证书",completed:"已完成实验室",laboratories:"互动实验室",currentRank:"当前等级",
+anatomy:"网页结构透视",anatomyDesc:"揭示界面背后的 HTML 结构。",toggleXray:"开启透视",sampleClicked:"示例按钮已点击！",
+flexbox:"CSS Flexbox 布局实验室",arrays:"数组与零基索引",robot:"算法机器人游戏",
+robotDesc:"引导机器人到达钻石并避开障碍。",selectLevel:"选择关卡",commands:"命令队列",run:"运行算法",clear:"清除 / 重置",
+bugs:"精准错误猎手",bugDesc:"点击错误代码行进行修复。",
+color:"RGB / HEX 与二进制密码实验室",cipherDesc:"将字母向前移动三位。",binaryDesc:"将文本转换为二进制。",
+editorTitle:"实时代码测试与文件导出",languageLabel:"编程语言",runCode:"运行代码",copy:"复制代码",download:"下载文件",preview:"实时预览",
+certificateDesc:"输入姓名以生成专属成就证书。",generate:"生成证书",downloadPNG:"下载 PNG",
+feedbackTitle:"你喜欢这次体验吗？",yes:"喜欢",no:"不喜欢",email:"电子邮箱（可选）",message:"你的留言",send:"发送反馈",
+footer:"为好奇的头脑和未来的开发者而打造。",success:"正确！你获得了经验值。",error:"发生错误。",
+chooseRating:"请先选择评分。",formSuccess:"谢谢！反馈已提交。",formError:"提交失败，请重试。",nameRequired:"请输入姓名。",
+certificateTitle:"成就证书",certificateSub:"特此荣誉颁发给",certificateBody:"成功探索 CodeLab OMEGA 编程实验室。",certificateXP:"经验值",certificateFooter:"CODELAB OMEGA · 未来开发者",
+robotWin:"太棒了！你到达了钻石！",robotCrash:"检测到障碍！请重试。",robotOutside:"机器人不能离开网格。",emptyCommands:"请先添加命令。",
+arrayEmpty:"数组为空。",arrayChanged:"数组已更新。",xrayActive:"透视模式已开启。",xrayOff:"透视模式已关闭。",
+cipherEmpty:"请输入文本。",downloadReady:"文件已下载。",copied:"代码已复制！",previewPython:"Python 无法直接在浏览器中运行，请下载文件后使用 Python 运行。",
+invalidJSON:"JSON 格式无效。",fixed:"错误已修复！做得好。",alreadyFixed:"此错误已修复。",
+rank0:"探索者",rank1:"专业程序员",rank2:"代码架构师",rank3:"OMEGA 传奇",resetConfirm:"确定重置所有经验值和进度吗？",
+levelNames:["第 1 关 – 初级","第 2 关 – 中级","第 3 关 – 高级"]
+},
+hi:{
+reset:"XP रीसेट करें",heroDesc:"इंटरैक्टिव प्रयोगशालाओं के माध्यम से प्रोग्रामिंग सीखें, चुनौतियाँ हल करें और XP अर्जित करें।",
+certificate:"प्रमाणपत्र",completed:"पूर्ण प्रयोगशालाएँ",laboratories:"इंटरैक्टिव प्रयोगशालाएँ",currentRank:"वर्तमान रैंक",
+anatomy:"वेब एनाटॉमी एक्स-रे",anatomyDesc:"इंटरफ़ेस के पीछे छिपी HTML संरचना देखें।",toggleXray:"एक्स-रे चालू करें",sampleClicked:"बटन क्लिक किया गया!",
+flexbox:"CSS Flexbox लैब",arrays:"ऐरे और ज़ीरो-बेस्ड इंडेक्स",robot:"एल्गोरिदम रोबोट गेम",
+robotDesc:"रोबोट को हीरे तक पहुँचाएँ और बाधाओं से बचाएँ।",selectLevel:"स्तर चुनें",commands:"कमांड सूची",run:"एल्गोरिदम चलाएँ",clear:"साफ़ / रीसेट",
+bugs:"बग हंटर",bugDesc:"गलत कोड लाइन पर क्लिक करके उसे ठीक करें।",
+color:"RGB / HEX और बाइनरी लैब",cipherDesc:"अक्षरों को तीन स्थान आगे बढ़ाएँ।",binaryDesc:"टेक्स्ट को बाइनरी में बदलें।",
+editorTitle:"लाइव कोड टेस्टर और फ़ाइल एक्सपोर्ट",languageLabel:"प्रोग्रामिंग भाषा",runCode:"कोड चलाएँ",copy:"कॉपी करें",download:"फ़ाइल डाउनलोड करें",preview:"लाइव प्रीव्यू",
+certificateDesc:"अपना नाम दर्ज करके प्रमाणपत्र बनाएँ।",generate:"प्रमाणपत्र बनाएँ",downloadPNG:"PNG डाउनलोड करें",
+feedbackTitle:"क्या आपको यह अनुभव पसंद आया?",yes:"हाँ",no:"नहीं",email:"आपका ईमेल (वैकल्पिक)",message:"आपका संदेश",send:"भेजें",
+footer:"जिज्ञासु दिमागों और भविष्य के डेवलपर्स के लिए।",success:"सही! आपको XP मिला।",error:"कुछ गलत हुआ।",
+chooseRating:"पहले रेटिंग चुनें।",formSuccess:"धन्यवाद! आपकी प्रतिक्रिया भेज दी गई।",formError:"भेजने में समस्या हुई।",nameRequired:"कृपया अपना नाम दर्ज करें।",
+certificateTitle:"उपलब्धि प्रमाणपत्र",certificateSub:"यह प्रमाणपत्र गर्व से प्रदान किया जाता है",certificateBody:"CodeLab OMEGA प्रोग्रामिंग प्रयोगशालाओं को सफलतापूर्वक पूरा करने के लिए।",certificateXP:"अनुभव अंक",certificateFooter:"CODELAB OMEGA · भविष्य का डेवलपर",
+robotWin:"शानदार! आप हीरे तक पहुँच गए!",robotCrash:"बाधा मिली! फिर प्रयास करें।",robotOutside:"रोबोट ग्रिड से बाहर नहीं जा सकता।",emptyCommands:"पहले कमांड जोड़ें।",
+arrayEmpty:"ऐरे खाली है।",arrayChanged:"ऐरे अपडेट हुआ।",xrayActive:"एक्स-रे चालू हुआ।",xrayOff:"एक्स-रे बंद हुआ।",
+cipherEmpty:"टेक्स्ट दर्ज करें।",downloadReady:"फ़ाइल डाउनलोड हुई।",copied:"कोड कॉपी हुआ!",previewPython:"Python ब्राउज़र में सीधे नहीं चल सकता।",invalidJSON:"अमान्य JSON।",fixed:"बग ठीक हुआ!",alreadyFixed:"यह बग पहले ही ठीक हो चुका है।",
+rank0:"एक्सप्लोरर",rank1:"प्रो कोडर",rank2:"कोड आर्किटेक्ट",rank3:"OMEGA लीजेंड",resetConfirm:"क्या सभी XP और प्रगति रीसेट करें?",
+levelNames:["स्तर 1 – शुरुआती","स्तर 2 – मध्यवर्ती","स्तर 3 – उन्नत"]
+},
+es:{
+reset:"Reiniciar XP",heroDesc:"Explora la programación mediante laboratorios interactivos, resuelve desafíos y gana experiencia.",
+certificate:"Obtener certificado",completed:"Laboratorios completados",laboratories:"Laboratorios interactivos",currentRank:"Rango actual",
+anatomy:"Radiografía de anatomía web",anatomyDesc:"Descubre la estructura HTML detrás de una interfaz.",toggleXray:"Activar rayos X",sampleClicked:"¡Botón de ejemplo pulsado!",
+flexbox:"Laboratorio CSS Flexbox",arrays:"Arrays e índices desde cero",robot:"Juego del robot algorítmico",
+robotDesc:"Guía al robot hasta el diamante evitando obstáculos.",selectLevel:"Seleccionar nivel",commands:"Cola de comandos",run:"Ejecutar algoritmo",clear:"Limpiar / Reiniciar",
+bugs:"Cazador de errores",bugDesc:"Haz clic en la línea incorrecta para corregir el error.",
+color:"Laboratorio RGB / HEX y binario",cipherDesc:"Desplaza las letras tres posiciones.",binaryDesc:"Convierte texto a representación binaria.",
+editorTitle:"Probador de código y exportador",languageLabel:"Lenguaje de programación",runCode:"Ejecutar código",copy:"Copiar código",download:"Descargar archivo",preview:"Vista previa",
+certificateDesc:"Introduce tu nombre para generar tu certificado.",generate:"Generar certificado",downloadPNG:"Descargar PNG",
+feedbackTitle:"¿Te gustó la experiencia?",yes:"Sí",no:"No",email:"Tu correo (opcional)",message:"Tu mensaje",send:"Enviar comentarios",
+footer:"Creado para mentes curiosas y futuros desarrolladores.",success:"¡Correcto! Has ganado XP.",error:"Algo salió mal.",
+chooseRating:"Selecciona una valoración primero.",formSuccess:"¡Gracias! Tu opinión ha sido enviada.",formError:"Error al enviar. Inténtalo de nuevo.",nameRequired:"Introduce tu nombre.",
+certificateTitle:"CERTIFICADO DE LOGRO",certificateSub:"Este certificado se concede con orgullo a",certificateBody:"Por explorar con éxito los laboratorios de programación CodeLab OMEGA.",certificateXP:"PUNTOS DE EXPERIENCIA",certificateFooter:"CODELAB OMEGA · FUTURO DESARROLLADOR",
+robotWin:"¡Excelente! ¡Llegaste al diamante!",robotCrash:"¡Obstáculo detectado! Inténtalo de nuevo.",robotOutside:"El robot no puede salir de la cuadrícula.",emptyCommands:"Añade comandos primero.",
+arrayEmpty:"El array está vacío.",arrayChanged:"Array actualizado.",xrayActive:"Rayos X activados.",xrayOff:"Rayos X desactivados.",
+cipherEmpty:"Introduce texto.",downloadReady:"Archivo descargado.",copied:"¡Código copiado!",previewPython:"Python no se puede ejecutar directamente en el navegador. Descarga el archivo para ejecutarlo.",
+invalidJSON:"JSON no válido.",fixed:"¡Error corregido!",alreadyFixed:"Este error ya está corregido.",
+rank0:"Explorador",rank1:"Programador Pro",rank2:"Arquitecto de Código",rank3:"Leyenda OMEGA",resetConfirm:"¿Reiniciar todos los XP y el progreso?",
+levelNames:["Nivel 1 – Principiante","Nivel 2 – Intermedio","Nivel 3 – Avanzado"]
+}
+};
+
+let language = localStorage.getItem("omega_language") || "en";
+
+function t(key) {
+  return translations[language]?.[key] ?? translations.en[key] ?? key;
+}
+
+function translatePage() {
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[language][key]) {
+      el.textContent = t(key);
+    }
+  });
+
+  document.querySelectorAll("#robotLevel option").forEach((el,i) => {
+    el.textContent = t("levelNames")[i];
+  });
+
+  updateRank();
+  drawCertificate();
+}
+
+document.getElementById("language").value = language;
+document.getElementById("language").addEventListener("change", e => {
+  language = e.target.value;
+  localStorage.setItem("omega_language",language);
+  translatePage();
+  toast("✓ " + e.target.options[e.target.selectedIndex].text);
+});
+
+/* =========================================
+   XP & GAMIFICATION
+========================================= */
+
+const MAX_XP = 10000;
+
+let xp = Math.min(MAX_XP,Math.max(0,Number(localStorage.getItem("omega_xp")) || 0));
+let completedLabs = new Set(
+  JSON.parse(localStorage.getItem("omega_completed") || "[]")
+);
+
+const ranks = [
+  {min:0,key:"rank0"},
+  {min:2500,key:"rank1"},
+  {min:5500,key:"rank2"},
+  {min:8500,key:"rank3"}
+];
+
+function updateRank() {
+  const rank = [...ranks].reverse().find(r => xp >= r.min);
+  document.getElementById("xp").textContent = xp.toLocaleString();
+  document.getElementById("xpFill").style.width = (xp/MAX_XP*100)+"%";
+  document.getElementById("rank").textContent = t(rank.key);
+  document.getElementById("completed").textContent = completedLabs.size;
+  document.getElementById("level").textContent =
+    String(ranks.indexOf(rank)+1).padStart(2,"0");
+}
+
+function addXP(amount,id) {
+  if (id && completedLabs.has(id)) {
+    toast(t("alreadyFixed"));
+    return;
+  }
+
+  if(id) {
+    completedLabs.add(id);
+    localStorage.setItem("omega_completed",JSON.stringify([...completedLabs]));
+  }
+
+  const oldRank = [...ranks].reverse().find(r=>xp>=r.min);
+  xp = Math.min(MAX_XP,xp+amount);
+  localStorage.setItem("omega_xp",xp);
+
+  updateRank();
+  drawCertificate();
+  sound(true);
+
+  const newRank = [...ranks].reverse().find(r=>xp>=r.min);
+
+  if(newRank !== oldRank) celebration();
+
+  toast("+"+amount+" XP · "+t("success"));
+}
+
+document.getElementById("resetXP").onclick = () => {
+  if(!confirm(t("resetConfirm"))) return;
+
+  xp=0;
+  completedLabs.clear();
+  localStorage.removeItem("omega_xp");
+  localStorage.removeItem("omega_completed");
+  updateRank();
+  drawCertificate();
+  toast(t("reset"));
+};
+
+updateRank();
+
+/* =========================================
+   SOUND EFFECTS
+========================================= */
+
+let audioContext;
+
+function sound(success=true) {
+  try {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    if(audioContext.state === "suspended") audioContext.resume();
+
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.frequency.value=success?660:180;
+    oscillator.type="sine";
+
+    gain.gain.setValueAtTime(.07,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.15);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+.15);
+  } catch(e) {}
+}
+
+/* =========================================
+   TOAST
+========================================= */
+
+let toastTimer;
+
+function toast(message) {
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
+}
+
+/* =========================================
+   PARTICLE BACKGROUND
+========================================= */
+
+const particleCanvas=document.getElementById("particles");
+const pctx=particleCanvas.getContext("2d");
+
+let particles=[];
+
+function resizeParticles() {
+  const dpr=Math.min(devicePixelRatio||1,2);
+  particleCanvas.width=innerWidth*dpr;
+  particleCanvas.height=innerHeight*dpr;
+  pctx.setTransform(dpr,0,0,dpr,0,0);
+
+  particles=Array.from({length:65},()=>({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    r:Math.random()*1.8+.4,
+    dx:(Math.random()-.5)*.35,
+    dy:(Math.random()-.5)*.35
+  }));
+}
+
+function animateParticles() {
+  pctx.clearRect(0,0,innerWidth,innerHeight);
+
+  particles.forEach(p=>{
+    p.x+=p.dx;
+    p.y+=p.dy;
+
+    if(p.x<0||p.x>innerWidth) p.dx*=-1;
+    if(p.y<0||p.y>innerHeight) p.dy*=-1;
+
+    pctx.beginPath();
+    pctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    pctx.fillStyle="rgba(0,245,212,.48)";
+    pctx.fill();
+  });
+
+  requestAnimationFrame(animateParticles);
+}
+
+addEventListener("resize",resizeParticles);
+resizeParticles();
+animateParticles();
+
+/* =========================================
+   CONFETTI
+========================================= */
+
+const confettiCanvas=document.getElementById("confetti");
+const cctx=confettiCanvas.getContext("2d");
+let confettiParticles=[];
+
+function celebration() {
+  confettiCanvas.width=innerWidth;
+  confettiCanvas.height=innerHeight;
+
+  confettiParticles=Array.from({length:140},()=>({
+    x:Math.random()*innerWidth,
+    y:-20-Math.random()*innerHeight*.4,
+    vx:(Math.random()-.5)*5,
+    vy:Math.random()*4+2,
+    size:Math.random()*7+3,
+    hue:Math.random()*360,
+    life:100
+  }));
+
+  function frame() {
+    cctx.clearRect(0,0,innerWidth,innerHeight);
+
+    confettiParticles.forEach(p=>{
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.life--;
+
+      cctx.fillStyle=`hsl(${p.hue},100%,60%)`;
+      cctx.fillRect(p.x,p.y,p.size,p.size);
+    });
+
+    confettiParticles=confettiParticles.filter(p=>p.life>0&&p.y<innerHeight+30);
+
+    if(confettiParticles.length) requestAnimationFrame(frame);
+    else cctx.clearRect(0,0,innerWidth,innerHeight);
+  }
+
+  frame();
+}
+
+/* =========================================
+   1. WEB ANATOMY
+========================================= */
+
+let xray=false;
+
+document.getElementById("xrayBtn").onclick=()=>{
+  xray=!xray;
+  document.getElementById("sampleCard").classList.toggle("xray",xray);
+  document.getElementById("xrayBtn").textContent=xray?"Disable X-Ray":"Activate X-Ray";
+
+  document.getElementById("xrayFeedback").textContent=xray?t("xrayActive"):t("xrayOff");
+
+  if(xray) addXP(100,"anatomy");
+};
+
+/* =========================================
+   2. FLEXBOX
+========================================= */
+
+function updateFlex() {
+  const justify=document.getElementById("justify").value;
+  const align=document.getElementById("align").value;
+  const direction=document.getElementById("direction").value;
+
+  const preview=document.getElementById("flexPreview");
+
+  Object.assign(preview.style,{
+    justifyContent:justify,
+    alignItems:align,
+    flexDirection:direction
+  });
+
+  document.getElementById("flexCode").textContent=
+`.container {
+  display: flex;
+  justify-content: ${justify};
+  align-items: ${align};
+  flex-direction: ${direction};
+}`;
+}
+
+["justify","align","direction"].forEach(id=>{
+  document.getElementById(id).addEventListener("change",updateFlex);
+});
+
+updateFlex();
+
+/* =========================================
+   3. ARRAY SIMULATOR
+========================================= */
+
+let arrayData=[10,20,30,40];
+
+function renderArray() {
+  const display=document.getElementById("arrayDisplay");
+  display.replaceChildren();
+
+  arrayData.forEach((value,index)=>{
+    const cell=document.createElement("div");
+    cell.className="array-cell";
+
+    const val=document.createElement("div");
+    val.className="array-value";
+    val.textContent=value;
+
+    const idx=document.createElement("div");
+    idx.className="array-index";
+    idx.textContent=`Index [${index}]`;
+
+    cell.append(val,idx);
+    display.appendChild(cell);
+  });
+
+  document.getElementById("arrayCode").textContent=
+`let array = [${arrayData.join(", ")}];
+
+Length: ${arrayData.length}
+First element: ${arrayData.length?arrayData[0]:"undefined"}`;
+
+}
+
+function arrayMessage(message) {
+  document.getElementById("arrayFeedback").textContent=message;
+}
+
+document.getElementById("pushBtn").onclick=()=>{
+  const input=document.getElementById("arrayInput");
+  if(!input.value.trim()) return;
+
+  arrayData.push(input.value.trim());
+  input.value="";
+  renderArray();
+  arrayMessage(t("arrayChanged"));
+  addXP(20);
+};
+
+document.getElementById("popBtn").onclick=()=>{
+  if(!arrayData.length) return arrayMessage(t("arrayEmpty"));
+  arrayData.pop();
+  renderArray();
+  arrayMessage(t("arrayChanged"));
+  addXP(10);
+};
+
+document.getElementById("reverseBtn").onclick=()=>{
+  arrayData.reverse();
+  renderArray();
+  arrayMessage(t("arrayChanged"));
+  addXP(15);
+};
+
+document.getElementById("sortBtn").onclick=()=>{
+  arrayData.sort((a,b)=>{
+    const na=Number(a),nb=Number(b);
+    if(Number.isFinite(na)&&Number.isFinite(nb)) return na-nb;
+    return String(a).localeCompare(String(b));
+  });
+  renderArray();
+  arrayMessage(t("arrayChanged"));
+  addXP(15);
+};
+
+renderArray();
+
+/* =========================================
+   4. ROBOT GAME
+========================================= */
+
+const levels=[
+  {
+    start:[0,0],goal:[4,4],
+    walls:[[1,1],[1,2],[3,2]]
+  },
+  {
+    start:[0,0],goal:[4,4],
+    walls:[[0,2],[1,2],[2,2],[3,0],[3,3]]
+  },
+  {
+    start:[0,0],goal:[4,4],
+    walls:[[1,0],[1,1],[3,1],[3,2],[2,3],[4,2]]
+  }
+];
+
+let robotLevel=0;
+let robotPosition=[0,0];
+let commands=[];
+let robotRunning=false;
+
+function resetRobot() {
+  robotPosition=[...levels[robotLevel].start];
+  commands=[];
+  robotRunning=false;
+  renderRobot();
+  updateCommands();
+  document.getElementById("robotFeedback").textContent="";
+}
+
+function renderRobot() {
+  const grid=document.getElementById("robotGrid");
+  grid.replaceChildren();
+
+  const level=levels[robotLevel];
+
+  for(let y=0;y<5;y++) {
+    for(let x=0;x<5;x++) {
+      const cell=document.createElement("div");
+      cell.className="robot-cell";
+
+      const wall=level.walls.some(w=>w[0]===x&&w[1]===y);
+      const isRobot=robotPosition[0]===x&&robotPosition[1]===y;
+      const goal=level.goal[0]===x&&level.goal[1]===y;
+
+      if(wall) {
+        cell.textContent="🧱";
+        cell.classList.add("wall");
+      } else if(isRobot) {
+        cell.textContent="🤖";
+        cell.classList.add("robot");
+      } else if(goal) {
+        cell.textContent="💎";
+        cell.classList.add("goal");
+      }
+
+      grid.appendChild(cell);
+    }
+  }
+}
+
+function updateCommands() {
+  document.getElementById("commandList").textContent=
+    commands.length?commands.join(" → "):"No commands";
+}
+
+function addCommand(command) {
+  if(robotRunning) return;
+  if(commands.length>=30) {
+    toast("Maximum 30 commands.");
+    return;
+  }
+
+  commands.push(command);
+  updateCommands();
+}
+
+document.getElementById("robotLevel").onchange=e=>{
+  robotLevel=Number(e.target.value);
+  resetRobot();
+};
+
+document.getElementById("clearRobot").onclick=resetRobot;
+
+document.getElementById("runRobot").onclick=async()=>{
+  if(robotRunning) return;
+
+  if(!commands.length) {
+    document.getElementById("robotFeedback").textContent=t("emptyCommands");
+    return;
+  }
+
+  robotRunning=true;
+
+  const steps=[...commands];
+  let failed=false;
+  const level=levels[robotLevel];
+
+  for(const command of steps) {
+    let [x,y]=robotPosition;
+
+    if(command==="UP") y--;
+    if(command==="DOWN") y++;
+    if(command==="LEFT") x--;
+    if(command==="RIGHT") x++;
+
+    if(x<0||x>4||y<0||y>4) {
+      document.getElementById("robotFeedback").textContent=t("robotOutside");
+      failed=true;
+      break;
+    }
+
+    if(level.walls.some(w=>w[0]===x&&w[1]===y)) {
+      document.getElementById("robotFeedback").textContent=t("robotCrash");
+      failed=true;
+      break;
+    }
+
+    robotPosition=[x,y];
+    renderRobot();
+
+    await new Promise(resolve=>setTimeout(resolve,350));
+
+    if(x===level.goal[0]&&y===level.goal[1]) {
+      document.getElementById("robotFeedback").textContent=t("robotWin");
+      addXP(250,"robot-"+robotLevel);
+      celebration();
+      break;
+    }
+  }
+
+  const won=robotPosition[0]===level.goal[0]&&robotPosition[1]===level.goal[1];
+
+  if(!won&&!failed) {
+    document.getElementById("robotFeedback").textContent=t("robotCrash");
+  }
+
+  robotRunning=false;
+};
+
+resetRobot();
+
+/* =========================================
+   5. BUG HUNTER
+========================================= */
+
+const bugLevels=[
+  {
+    name:"HTML",
+    lines:["<div>","<h1>Welcome</h1>","<p>Hello</div>","</div>"],
+    fixed:["<div>","<h1>Welcome</h1>","<p>Hello</p>","</div>"],
+    bad:2,
+    explanation:"The paragraph element must close with </p>."
+  },
+  {
+    name:"CSS",
+    lines:[".box {","  color: #fff;","  background red;","}"],
+    fixed:[".box {","  color: #fff;","  background: red;","}"],
+    bad:2,
+    explanation:"CSS declarations require a colon between property and value."
+  },
+  {
+    name:"JS Condition",
+    lines:["let age = 15;","if (age = 18) {","  console.log('Adult');","}"],
+    fixed:["let age = 15;","if (age === 18) {","  console.log('Adult');","}"],
+    bad:1,
+    explanation:"Use strict equality === instead of assignment =."
+  },
+  {
+    name:"JS Array",
+    lines:["let colors = ['red','blue'];","console.log(colors[0]);","console.log(colors[2]);"],
+    fixed:["let colors = ['red','blue'];","console.log(colors[0]);","console.log(colors[1]);"],
+    bad:2,
+    explanation:"The array has two elements. Valid indexes are 0 and 1."
+  },
+  {
+    name:"Function",
+    lines:["function add(a,b) {","  return a - b;","}","console.log(add(2,3));"],
+    fixed:["function add(a,b) {","  return a + b;","}","console.log(add(2,3));"],
+    bad:1,
+    explanation:"The function should add its parameters, not subtract them."
+  }
+];
+
+let currentBug=0;
+let fixedBugs=new Set();
+
+function renderBugTabs() {
+  const tabs=document.getElementById("bugTabs");
+  tabs.replaceChildren();
+
+  bugLevels.forEach((bug,index)=>{
+    const btn=document.createElement("button");
+    btn.className="bug-tab"+(index===currentBug?" active":"");
+    btn.textContent=bug.name+(fixedBugs.has(index)?" ✓":"");
+
+    btn.onclick=()=>{
+      currentBug=index;
+      renderBugTabs();
+      renderBugCode();
+    };
+
+    tabs.appendChild(btn);
+  });
+}
+
+function renderBugCode() {
+  const bug=bugLevels[currentBug];
+  const container=document.getElementById("bugCode");
+  container.replaceChildren();
+
+  bug.lines.forEach((line,index)=>{
+    const btn=document.createElement("button");
+    btn.className="bug-line";
+
+    if(fixedBugs.has(currentBug)) {
+      btn.textContent=`${index+1}  ${bug.fixed[index]}`;
+      btn.classList.add("fixed");
+      btn.disabled=true;
+    } else {
+      btn.textContent=`${index+1}  ${line}`;
+      if(index===bug.bad) btn.classList.add("wrong");
+
+      btn.onclick=()=>{
+        if(index===bug.bad) {
+          fixedBugs.add(currentBug);
+          btn.textContent=`${index+1}  ${bug.fixed[index]}`;
+          btn.classList.remove("wrong");
+          btn.classList.add("fixed");
+          btn.disabled=true;
+
+          document.getElementById("bugFeedback").textContent=bug.explanation;
+          addXP(200,"bug-"+currentBug);
+          renderBugTabs();
+          renderBugCode();
+        } else {
+          document.getElementById("bugFeedback").textContent="This line is correct. Find another line.";
+          sound(false);
+        }
+      };
+    }
+
+    container.appendChild(btn);
+  });
+}
+
+renderBugTabs();
+renderBugCode();
+
+/* =========================================
+   6. COLOR / CIPHER / BINARY
+========================================= */
+
+function updateColor() {
+  const r=Number(document.getElementById("red").value);
+  const g=Number(document.getElementById("green").value);
+  const b=Number(document.getElementById("blue").value);
+
+  const hex="#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("");
+
+  document.getElementById("redVal").textContent=r;
+  document.getElementById("greenVal").textContent=g;
+  document.getElementById("blueVal").textContent=b;
+
+  document.getElementById("colorPreview").style.background=`rgb(${r},${g},${b})`;
+  document.getElementById("colorValues").textContent=
+`RGB(${r}, ${g}, ${b})
+HEX ${hex.toUpperCase()}`;
+}
+
+["red","green","blue"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",updateColor);
+});
+
+updateColor();
+
+function caesarCipher(text,shift=3) {
+  return [...text].map(char=>{
+    const code=char.charCodeAt(0);
+
+    if(code>=65&&code<=90) return String.fromCharCode((code-65+shift)%26+65);
+    if(code>=97&&code<=122) return String.fromCharCode((code-97+shift)%26+97);
+
+    return char;
+  }).join("");
+}
+
+document.getElementById("cipherInput").oninput=e=>{
+  document.getElementById("cipherOutput").textContent=
+    e.target.value?caesarCipher(e.target.value):"";
+};
+
+document.getElementById("binaryInput").oninput=e=>{
+  const output=[...e.target.value].map(char=>
+    char.codePointAt(0).toString(2).padStart(8,"0")
+  ).join(" ");
+
+  document.getElementById("binaryOutput").textContent=output;
+};
+
+/* =========================================
+   7. CODE EDITOR / EXPORTER
+========================================= */
+
+const editor=document.getElementById("codeEditor");
+const editorLanguage=document.getElementById("editorLanguage");
+const previewFrame=document.getElementById("previewFrame");
+
+const extensions={
+  html:"html",
+  css:"css",
+  javascript:"js",
+  python:"py",
+  json:"json"
+};
+
+const samples={
+  html:`<h1>Hello OMEGA!</h1>
+<p>My first HTML page.</p>`,
+  css:`body {
+  background: #03050c;
+  color: #00f5d4;
+  font-family: Arial;
+}`,
+  javascript:`document.body.innerHTML =
+  "<h1>Hello from JavaScript!</h1>";`,
+  python:`print("Hello from CodeLab OMEGA!")`,
+  json:`{
+  "name": "CodeLab OMEGA",
+  "version": "1.0.0",
+  "active": true
+}`
+};
+
+editorLanguage.onchange=e=>{
+  editor.value=samples[e.target.value];
+  document.getElementById("editorFeedback").textContent="";
+};
+
+function runEditor() {
+  const lang=editorLanguage.value;
+  const code=editor.value;
+
+  if(lang==="python") {
+    document.getElementById("editorFeedback").textContent=t("previewPython");
+    previewFrame.srcdoc="<h2 style='font-family:Arial'>Python preview unavailable in a standard browser.</h2>";
+    return;
+  }
+
+  if(lang==="json") {
+    try {
+      const parsed=JSON.parse(code);
+      previewFrame.srcdoc="<pre style='font:16px monospace;white-space:pre-wrap'>"+
+        escapeHTML(JSON.stringify(parsed,null,2))+"</pre>";
+      document.getElementById("editorFeedback").textContent="Valid JSON ✓";
+    } catch(e) {
+      document.getElementById("editorFeedback").textContent=t("invalidJSON");
+    }
+    return;
+  }
+
+  if(lang==="css") {
+    previewFrame.srcdoc=`<!DOCTYPE html><html><head><style>${code}</style></head><body><h1>CSS Preview</h1><p>Test your stylesheet.</p><button>Example Button</button></body></html>`;
+  }
+
+  if(lang==="javascript") {
+    previewFrame.srcdoc=`<!DOCTYPE html><html><body><h2>JavaScript Preview</h2><script>${code.replace(/<\/script/gi,"<\\/script")}<\/script></body></html>`;
+  }
+
+  if(lang==="html") {
+    previewFrame.srcdoc=code;
+  }
+
+  document.getElementById("editorFeedback").textContent="Preview updated.";
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+document.getElementById("runCode").onclick=()=>{
+  runEditor();
+  addXP(10);
+};
+
+document.getElementById("copyCode").onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(editor.value);
+    toast(t("copied"));
+  } catch(e) {
+    editor.select();
+    document.execCommand("copy");
+    toast(t("copied"));
+  }
+};
+
+document.getElementById("downloadCode").onclick=()=>{
+  const lang=editorLanguage.value;
+  const blob=new Blob([editor.value],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download="codelab-omega."+extensions[lang];
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast(t("downloadReady"));
+};
+
+runEditor();
+
+/* =========================================
+   8. CERTIFICATE GENERATOR
+========================================= */
+
+const certCanvas=document.getElementById("certificateCanvas");
+const certCtx=certCanvas.getContext("2d");
+
+function drawCertificate() {
+  const c=certCtx;
+  const w=certCanvas.width;
+  const h=certCanvas.height;
+
+  c.fillStyle="#061021";
+  c.fillRect(0,0,w,h);
+
+  c.strokeStyle="#00f5d4";
+  c.lineWidth=12;
+  c.strokeRect(35,35,w-70,h-70);
+
+  c.strokeStyle="#ffbe0b";
+  c.lineWidth=3;
+  c.strokeRect(58,58,w-116,h-116);
+
+  c.textAlign="center";
+
+  c.fillStyle="#00f5d4";
+  c.font="bold 45px Arial";
+  c.fillText("CODELAB OMEGA",w/2,175);
+
+  c.fillStyle="#ffbe0b";
+  c.font="bold 68px Arial";
+  c.fillText(t("certificateTitle"),w/2,350);
+
+  c.fillStyle="#a7b9d6";
+  c.font="32px Arial";
+  c.fillText(t("certificateSub"),w/2,475);
+
+  c.fillStyle="#ffffff";
+  c.font="bold 66px Arial";
+  const name=document.getElementById("studentName").value.trim()||"Your Name";
+  c.fillText(name.slice(0,30),w/2,600);
+
+  c.strokeStyle="#00f5d4";
+  c.lineWidth=2;
+  c.beginPath();
+  c.moveTo(350,635);
+  c.lineTo(1250,635);
+  c.stroke();
+
+  c.fillStyle="#a7b9d6";
+  c.font="25px Arial";
+
+  wrapText(c,t("certificateBody"),w/2,715,1000,45);
+
+  c.fillStyle="#00f5d4";
+  c.font="bold 42px Arial";
+  c.fillText(xp.toLocaleString()+" XP",w/2,850);
+
+  c.fillStyle="#ffbe0b";
+  c.font="bold 26px Arial";
+  c.fillText(t("certificateXP"),w/2,900);
+
+  c.fillStyle="#a7b9d6";
+  c.font="22px Arial";
+  c.fillText(t("certificateFooter"),w/2,1000);
+}
+
+function wrapText(ctx,text,x,y,maxWidth,lineHeight) {
+  const words=text.split(" ");
+  let line="";
+  let currentY=y;
+
+  for(const word of words) {
+    const test=line?line+" "+word:word;
+
+    if(ctx.measureText(test).width>maxWidth&&line) {
+      ctx.fillText(line,x,currentY);
+      line=word;
+      currentY+=lineHeight;
+    } else {
+      line=test;
+    }
+  }
+
+  if(line) ctx.fillText(line,x,currentY);
+}
+
+document.getElementById("generateCertificate").onclick=()=>{
+  const name=document.getElementById("studentName").value.trim();
+
+  if(!name) {
+    document.getElementById("certificateFeedback").textContent=t("nameRequired");
+    return;
+  }
+
+  drawCertificate();
+  celebration();
+  addXP(50,"certificate");
+};
+
+document.getElementById("downloadCertificate").onclick=()=>{
+  const name=document.getElementById("studentName").value.trim();
+
+  if(!name) {
+    document.getElementById("certificateFeedback").textContent=t("nameRequired");
+    return;
+  }
+
+  drawCertificate();
+
+  certCanvas.toBlob(blob=>{
+    if(!blob) return;
+
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+
+    a.href=url;
+    a.download="CodeLab-OMEGA-Certificate.png";
+    a.click();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast(t("downloadReady"));
+  },"image/png");
+};
+
+document.getElementById("studentName").addEventListener("input",drawCertificate);
+
+/* =========================================
+   9. FEEDBACK / FORMSPREE AJAX
+========================================= */
+
+document.querySelectorAll(".rating-btn").forEach(button=>{
+  button.onclick=()=>{
+    document.querySelectorAll(".rating-btn").forEach(b=>b.classList.remove("selected"));
+    button.classList.add("selected");
+
+    document.getElementById("ratingInput").value=button.dataset.rating;
+    sound(true);
+  };
+});
+
+document.getElementById("feedbackForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const form=e.currentTarget;
+  const message=document.getElementById("formFeedback");
+  const rating=document.getElementById("ratingInput").value;
+
+  if(!rating) {
+    message.textContent=t("chooseRating");
+    return;
+  }
+
+  const submit=form.querySelector('[type="submit"]');
+  submit.disabled=true;
+
+  message.textContent="Sending...";
+
+  try {
+    const response=await fetch(form.action,{
+      method:"POST",
+      body:new FormData(form),
+      headers:{
+        Accept:"application/json"
+      }
+    });
+
+    if(response.ok) {
+      message.textContent=t("formSuccess");
+      form.reset();
+
+      document.getElementById("ratingInput").value="";
+      document.querySelectorAll(".rating-btn").forEach(b=>b.classList.remove("selected"));
+
+      sound(true);
+    } else {
+      message.textContent=t("formError");
+    }
+
+  } catch(error) {
+    message.textContent=t("formError");
+  } finally {
+    submit.disabled=false;
+  }
+});
+
+/* =========================================
+   INITIALIZATION
+========================================= */
+
+translatePage();
+renderArray();
+renderBugTabs();
+renderBugCode();
+renderRobot();
+updateRank();
+drawCertificate();
+
+</script>
+</body>
+</html>
